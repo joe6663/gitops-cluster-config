@@ -1,0 +1,18 @@
+replicaCount: 2
+
+image:
+  repository: prom/prometheus
+  tag: v3.0.0
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 9090
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
