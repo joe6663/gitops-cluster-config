@@ -1,0 +1,57 @@
+get argo pwd
+
+1.
+
+kubectl get secret argocd-initial-admin-secret \
+  -n argocd \
+  -o jsonpath="{.data.password}" | base64 -d
+
+echo
+
+
+--------------Connect git repo ---------------------------
+
+1.
+
+kubectl create secret generic gitops-repo-secret \
+  --namespace argocd \
+  --from-literal=type=git \
+  --from-literal=url=git@github.com:joe6663/gitops-cluster-config.git \
+  --from-file=sshPrivateKey=argocd_dev_deploy_key
+
+
+2.
+
+kubectl label secret gitops-repo-secret \
+  -n argocd \
+  argocd.argoproj.io/secret-type=repository
+  
+  
+3.
+
+argocd login k8s-argocd-argocdse-19fef1da53-644542762.us-east-1.elb.amazonaws.com:80 \
+  --username admin \
+  --password 'i27s5fb3U9TrQL2A' \
+  --plaintext \
+  --grpc-web \
+  --skip-test-tls
+'admin:login' logged in successfully
+Context 'k8s-argocd-argocdse-19fef1da53-644542762.us-east-1.elb.amazonaws.com:80' updated
+
+
+4.
+
+argocd repo list
+
+
+
+You can connect it through the Argo CD UI.
+1. Log in to Argo CD.
+2. Navigate to Settings → Repositories.
+3. Click Connect Repo.
+4. Select connection method:
+   - HTTPS for public repositories.
+   - HTTPS with GitHub Personal Access Token for private repositories.
+   - SSH for private repositories using an SSH deploy key.
+5. Enter your repository URL:
+
