@@ -16,3 +16,12 @@ resources:
   limits:
     cpu: 1000m
     memory: 1Gi
+
+nodeSelector:
+  role: system
+
+tolerations:
+  - key: dedicated
+    operator: Equal
+    value: system_pods
+    effect: NoSchedule
